@@ -96,7 +96,7 @@ canvas{width:100%;height:220px;background:#fff;border:1px solid var(--line);bord
 <section id="tools" class="panel">
  <div class="section-title"><h2>Account e sincronizzazione</h2></div>
  <div class="exercise" id="cloudPanel">
-  <div class="mealrow"><b>☁️ Stu Gym Tracker Cloud</b><span class="tag" id="cloudBadge">Verifica connessione…</span></div>
+  <div class="mealrow"><b>☁️ Ludo Gym Cloud</b><span class="tag" id="cloudBadge">Verifica connessione…</span></div>
   <p class="muted" id="cloudAccount" style="margin:8px 0">Controllo dell’account in corso.</p>
   <div class="actions"><button class="btn primary" id="syncNowBtn" type="button">Sincronizza ora</button><button class="btn soft" id="logoutBtn" type="button" style="display:none">Esci dall’account</button></div>
   <p class="note" style="margin-bottom:0">Lo storico resta salvato anche su questo iPhone. Quando l’account è collegato, allenamenti, alimentazione, peso e idratazione vengono sincronizzati con Supabase.</p>
@@ -267,7 +267,7 @@ el("saveWeight").onclick=()=>{const kg=Number(el("weightInput").value),goal=Numb
 
 
 if(window.supabase&&window.supabase.createClient){
- supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+ supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{storageKey:"ludo-gym-app-auth-v1",persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
  supabaseClient.auth.onAuthStateChange((_event,session)=>{setTimeout(()=>initialiseCloudSession(session),0)});
  supabaseClient.auth.getSession().then(({data,error})=>{if(error)throw error;return initialiseCloudSession(data.session)}).catch(e=>{console.error(e);setCloudStatus("⚠ Errore autenticazione");el("authStatus").textContent="Errore nel controllo della sessione: "+e.message;});
 }else{el("authStatus").textContent="Servizio di autenticazione non disponibile. Verifica la connessione internet.";setCloudStatus("Servizio non disponibile");}
