@@ -1,0 +1,11 @@
+LUDO GYM APP – INSTALLAZIONE E PRIMO AVVIO
+
+1. Pubblica i file in un repository GitHub separato da Stu Gym Tracker.
+2. Abilita GitHub Pages dalle impostazioni del repository.
+3. Apri l'indirizzo HTTPS su iPhone e usa Condividi → Aggiungi alla schermata Home. Su Windows si può usare direttamente il browser.
+4. Crea un account cloud personale per Ludovica dalla schermata iniziale. Non usare l'account di Stu.
+5. I dati locali sono separati da Stu Gym Tracker; anche le fotografie hanno un archivio IndexedDB distinto.
+
+NOTA CLOUD: il codice riutilizza il progetto Supabase esistente e la tabella gym_tracker_data, ma separa gli archivi per user_id. Prima di affidare dati personali al cloud, verificare che la Row Level Security sia attiva e che ogni utente possa leggere/scrivere esclusivamente la propria riga.
+
+ALLERGIA: il filtro prova a escludere risultati con riferimenti testuali alla banana. Non è un sistema medico né può individuare sempre ingredienti derivati o contaminazioni: controllare ogni etichetta e le avvertenze del produttore.

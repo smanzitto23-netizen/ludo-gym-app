@@ -1,0 +1,3 @@
+LUDO GYM APP – AGGIORNAMENTO
+
+Caricare i file aggiornati nella root del repository GitHub dedicato a Ludo Gym App, sostituendo quelli precedenti, quindi attendere il deploy di GitHub Pages. Aggiornare la PWA su iPhone riaprendola; se necessario chiuderla completamente e riaprirla. Non caricare questi file nel repository di Stu Gym Tracker: sono due app distinte.
